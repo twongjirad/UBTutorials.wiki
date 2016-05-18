@@ -1,6 +1,6 @@
 # MicroBooNE Tutorials
 
-This set of tutorials are meant to give an introduction to the tasks and tools you'll run into working on MicroBooNE.  Our focus is to provide the basics needed to get going on the Deep Learning effort.  Each tutorial consists of a brief introduction, some worked examples and exercises.
+This set of tutorials are meant to give an introduction to the common tasks and tools you'll be using during your work on MicroBooNE.  At the end, are some tutorials meant to provide an introduction to the basics needed to get going on the Deep Learning effort.  Each tutorial consists of a brief introduction, some worked examples and exercises.
 
 What these tutorials do not include are comprehensive explanations or documentation to the tools introduced.  Instead a set of references will be provided.  (Please, feel free to add references you find useful to this wiki!)
 
