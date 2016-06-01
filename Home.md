@@ -7,7 +7,7 @@ What these tutorials do not include are comprehensive explanations or documentat
 ## Topics
 
 * The basics
-    - Unix
+    - Unix/Environment variables
     - c++
     - python
     - ipython
