@@ -1,5 +1,3 @@
-For the uninitiated, the Unix environment can take some getting use to, but in no time it'll become second nature.
-
 To start, here is a tutorial where one can find instructions on how to do certain tasks:
 
 [Unix Tutorial](http://www.ee.surrey.ac.uk/Teaching/Unix/)
