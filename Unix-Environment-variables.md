@@ -160,7 +160,7 @@ So the story I told above isn't quite true if you are using OS X el capitan.  As
 
 ### Custom Variables
 
-The environment variable system is yours to take advantage of.  You can but assign a variable name to any combination of characters. (Just don't get carried away and change the name of existing environment variables probably being used by other programs.)
+The environment variable system is yours to take advantage of.  You can assign a variable name to any combination of characters. (Just don't get carried away and change the name of existing environment variables probably being used by other programs.)
 
 One common thing I'll do is assign useful folder locations to environment variables. For example on the fermilab microboone machines, there is a space to keep all of one's data (/uboone/data/users/).  We all create our own folder there.  So often I want to write or read from that location. But instead of typing in the full path all the time, I'm lazy and have defined an environment variable, DATA. So for example, if I want to go to my data folder I can do
 ```
@@ -190,3 +190,4 @@ export PDCACHE=/pnfs/uboone/persistent/users/tmw
 
 One can see I've defined some environment variables to help me save some keystrokes. You are encouraged to do the same.
 
+But directory names aren't just what makes the .bash_profile important.  You can setup your shell to use certain programs by default, by setting the PATH and LD_LIBRARY_PATH variables as discussed above. You can also customize the look and behavior of the shell or alias program names.  You can find many instructions online about this.
