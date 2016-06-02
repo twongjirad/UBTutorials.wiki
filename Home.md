@@ -7,7 +7,7 @@ What these tutorials do not include are comprehensive explanations or documentat
 ## Topics
 
 * The basics
-    - Unix/Environment variables
+    - [Unix/Environment variables](https://github.com/twongjirad/UBTutorials/wiki/Unix-Environment-variables)
     - c++
     - python
     - ipython
