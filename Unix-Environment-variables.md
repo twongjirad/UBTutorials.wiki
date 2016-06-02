@@ -3,6 +3,7 @@ For the uninitiated, the Unix environment can take some getting use to, but in n
 To start, here is a tutorial where one can find instructions on how to do certain tasks:
 
 [Unix Tutorial](http://www.ee.surrey.ac.uk/Teaching/Unix/)
+[Unix is a four letter word](http://unix.t-a-y-l-o-r.com/index.html)
 
 One should refer to the above and other resources online to learn about how to do some basic tasks:
 * Navigate the file system (commands of interest: cd, pwd)
