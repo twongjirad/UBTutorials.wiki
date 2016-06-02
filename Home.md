@@ -8,7 +8,7 @@ What these tutorials do not include are comprehensive explanations or documentat
 
 * The basics
     - [Unix/Environment variables](https://github.com/twongjirad/UBTutorials/wiki/Unix-Environment-variables)
-    - c++
+    - a really simple c++ program
     - python
     - ipython
 
