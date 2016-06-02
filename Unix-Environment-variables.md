@@ -160,4 +160,33 @@ So the story I told above isn't quite true if you are using OS X el capitan.  As
 
 ### Custom Variables
 
-The environment variable system is yours to take advantage of.  You can but assign a variable name to any combination of characters. (Just don't get carried away and change the name of existing environment variables probably being used by other programs)
+The environment variable system is yours to take advantage of.  You can but assign a variable name to any combination of characters. (Just don't get carried away and change the name of existing environment variables probably being used by other programs.)
+
+One common thing I'll do is assign useful folder locations to environment variables. For example on the fermilab microboone machines, there is a space to keep all of one's data (/uboone/data/users/).  We all create our own folder there.  So often I want to write or read from that location. But instead of typing in the full path all the time, I'm lazy and have defined an environment variable, DATA. So for example, if I want to go to my data folder I can do
+```
+[ tmw@uboonegpvm03 ~ ]$ cd $DATA
+[ tmw@uboonegpvm03 tmw ]$ pwd
+/uboone/data/users/tmw
+```
+(by the way, the command 'pwd' tells you the full path of the directory you're currently in)
+
+To set such a variable, one has to use
+```
+export DATA=/uboone/data/users/tmw
+```
+But, again, this is all about laziness, so I don't want to type that everytime I open a new shell instance. Instead one can take advantage of a special file in your home directory, '.bash_profile'.  This file will be run by the shell every time it creates a new one. Here is a snippet of mine:
+
+```
+...
+# Data Folders
+export WORK=/uboone/app/users/tmw
+export DATA=/uboone/data/users/tmw
+export DCACHEDIR=/pnfs/uboone/scratch/users/tmw
+export PDCACHE=/pnfs/uboone/persistent/users/tmw
+
+...
+
+```
+
+One can see I've defined some environment variables to help me save some keystrokes. You are encouraged to do the same.
+
