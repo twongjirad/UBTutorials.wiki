@@ -1,7 +1,7 @@
-To start, here is a tutorial where one can find instructions on how to do certain tasks:
+To start, here are some tutorials where one can find instructions on how to do certain tasks:
 
-[Unix Tutorial](http://www.ee.surrey.ac.uk/Teaching/Unix/)
-[Unix is a four letter word](http://unix.t-a-y-l-o-r.com/index.html)
+* [Unix Tutorial](http://www.ee.surrey.ac.uk/Teaching/Unix/)
+* [Unix is a four letter word](http://unix.t-a-y-l-o-r.com/index.html)
 
 One should refer to the above and other resources online to learn about how to do some basic tasks:
 * Navigate the file system (commands of interest: cd, pwd)
