@@ -112,4 +112,52 @@ Now the path variable looks like this:
 /home/twongjirad/mycommands:/Users/twongjirad/software/root-6.06.00/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/bin:/opt/X11/bin:/Library/TeX/texbin:/usr/texbin
 ```
 
+### LD_LIBRARY_PATH
 
+This is the other important environment variable. To understand why, one has to let me digress a little bit about how programs are organized.
+
+So any executable, such as the commands above, is simply a set of instructions for the computer.  Very often, many of the commands that a program uses was written by someone else and provided as a "library".  These libraries contain a list of functions (and other stuff) and their definition. When a program gets put together it has to make sure it knows how to perform every instruction it is given.  
+
+One has two options to do this. The first is that one can copy all of the function definitions into the program (an operation known as static linking). This is nice, that means that a program can stand on its own in some sense. But this is hardly done except in certain special cases, because it makes the program take up a lot of disk space.  
+
+The other options is to have the program store a list of libraries which have the functions it needs (an operation known as dynamic linking).  This is preferred as this greatly shrinks the program size.  However, there is a cost. At run-time, when a program needs to execute a function, it needs to find the library that keeps it. How does it do that, typically it knows to use the LD_LIBRARY_PATH. Like the PATH variable, the LD_LIBRARY_PATH variable is a colon-separated list of folders. 
+
+Take for example the 'root' program, which you will use a lot in high energy physics.
+
+I can type the command
+```
+root
+```
+and it starts up it's interaction command-line program:
+```
+Taritrees-MacBook-Air:~ twongjirad$ root -l
+root [0] 
+```
+
+Again, the shell knows what program to run, because the folder that contains the root program is in the PATH variable.  Likewise, the libraries that root uses is in the LD_LIBRARY_PATH. I'm showing what's in my shell when I am running on the one of the fermilab microboone machines
+```
+echo $LD_LIBRARY_PATH
+/grid/fermiapp/products/larsoft/xrootd/v3_3_4a/Linux64bit+2.6-2.12-e5-prof/lib64:/grid/fermiapp/products/larsoft/libxml2/v2_9_1/Linux64bit+2.6-2.12-prof/lib:/grid/fermiapp/products/larsoft/mysql_client/v5_5_36/Linux64bit+2.6-2.12-e5/lib:/grid/fermiapp/products/larsoft/sqlite/v3_08_03_00/Linux64bit+2.6-2.12/lib:/grid/fermiapp/products/larsoft/python/v2_7_6/Linux64bit+2.6-2.12/lib:/grid/fermiapp/products/larsoft/postgresql/v9_1_12/Linux64bit+2.6-2.12/lib:/grid/fermiapp/products/larsoft/pythia/v6_4_28a/Linux64bit+2.6-2.12-gcc482-prof/lib:/grid/fermiapp/products/larsoft/gsl/v1_16/Linux64bit+2.6-2.12-prof/lib:/grid/fermiapp/products/larsoft/fftw/v3_3_3/Linux64bit+2.6-2.12-prof/lib:/grid/fermiapp/products/larsoft/geant4/v4_9_6_p03b/Linux64bit+2.6-2.12-e5-prof/lib64:/grid/fermiapp/products/larsoft/xerces_c/v3_1_1a/Linux64bit+2.6-2.12-e5-prof/lib:/grid/fermiapp/products/larsoft/gcc/v4_8_2/Linux64bit+2.6-2.12/lib64:/grid/fermiapp/products/larsoft/gcc/v4_8_2/Linux64bit+2.6-2.12/lib:/grid/fermiapp/products/larsoft/clhep/v2_1_4_1/Linux64bit+2.6-2.12-e5-prof/lib:/grid/fermiapp/products/larsoft/root/v5_34_18d/Linux64bit+2.6-2.12-nu-e5-prof/lib:/grid/fermiapp/products/larsoft/git/v2_8_2/Linux64bit+2.6-2.12/lib64:/grid/fermiapp/products/larsoft/git/v2_8_2/Linux64bit+2.6-2.12/lib64:/uboone/app/users/tmw/.local/lib:/afs/fnal.gov/files/home/room3/tmw/.local/lib
+```
+The root directory is buried in there somewhere it's:
+```
+/grid/fermiapp/products/larsoft/root/v5_34_18d/Linux64bit+2.6-2.12-nu-e5-prof/lib
+```
+
+How about if I blank out my LD_LIBRARY_PATH and try to run root again:
+```
+export LD_LIBRARY_PATH=
+root
+/grid/fermiapp/products/larsoft/root/v5_34_18d/Linux64bit+2.6-2.12-nu-e5-prof/bin/root.exe: /usr/lib64/libstdc++.so.6: version `GLIBCXX_3.4.15' not found (required by /grid/fermiapp/products/larsoft/root/v5_34_18d/Linux64bit+2.6-2.12-nu-e5-prof/lib/libCore.so)
+```
+Now the program fails to run. As you can see, it's complaining it cannot find 'libCore.so', which is the library that contains the core functions of the root program.
+
+Like the PATH variable, you'll modify the LD_LIBRARY_PATH to point to the location of folders that contain the libraries you have written.  You'll mess this up sometimes. It's ok. Just start a new shell.
+
+#### OS X aside
+
+So the story I told above isn't quite true if you are using OS X el capitan.  As you might find, Apple does things just slightly different than most UNIX distributions.  So in this OS, Apple has gotten away from using the LD_LIBRARY_PATH for security reasons.  This is because, remember, a program will go through the list of folders in the LD_LIBRATH_PATH and stop once it finds the library it is looking for. Well, someone can put a folder in the front of this list that contains a modified, nefarious library a common command uses.  So instead, when a program is put together, or linked, one has to tell the program the exact path to the library the program should use to find the function it needs.  This removes the need of the LD_LIBRARY_PATH. 
+
+### Custom Variables
+
+The environment variable system is yours to take advantage of.  You can but assign a variable name to any combination of characters. (Just don't get carried away and change the name of existing environment variables probably being used by other programs)
