@@ -13,10 +13,7 @@ What these tutorials do not include are comprehensive explanations or documentat
     - python
     - ipython
 
-* ROOT
-    -  CINT Macro
-    -  PyROOT
-
+* [ROOT](https://github.com/twongjirad/UBTutorials/wiki/ROOT)
 * LArSoft
     -  Setting up a build
     -  Writing an analzyer
