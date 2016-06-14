@@ -16,8 +16,6 @@ LArSoft is built on two other packages
 * ART: this defines the data storage format.  It also defines the program structure.
 * NuTools: this defines the interface to Geant4
 
-## Survival Guide
-
 LArSoft is a complicated beast. To make things more interesting, it also changes rapidly.  A solution might have a lifetime of a month before changes require one to update a program.  The key to working wit LArSoft is to make peace with the chaos.
 
 The intention of LArSoft is to provide a framework where a given user will typically do two things:
