@@ -14,7 +14,7 @@ What these tutorials do not include are comprehensive explanations or documentat
     - ipython
 
 * [ROOT](https://github.com/twongjirad/UBTutorials/wiki/ROOT)
-* LArSoft
+* LArSoft(https://github.com/twongjirad/UBTutorials/wiki/LArSoft)
     -  Setting up a build
     -  Writing an analzyer
     -  Writing a producer
