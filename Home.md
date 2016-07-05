@@ -15,7 +15,7 @@ What these tutorials do not include are comprehensive explanations or documentat
 
 * [ROOT](https://github.com/twongjirad/UBTutorials/wiki/ROOT)
 * [LArSoft](https://github.com/twongjirad/UBTutorials/wiki/LArSoft)
-    -  Setting up a build
+    -  [Setting up a build](https://github.com/twongjirad/UBTutorials/wiki/Setup-UbooneCode-environment-(for-DL-work))
     -  Writing an analzyer
     -  Writing a producer
     -  exercise: viewing optical waveforms using PyLArD
