@@ -83,7 +83,7 @@ You should get this
 
 Great. Now we should be all set.
 
-## Tutorial: Run a trained network on MicroBooNE MC using caffe/LArCV
+## Tutorial 1: Run a trained network on MicroBooNE MC using caffe/LArCV
 
 The goal will be to make a plot comparing the softmax neutrino score (the output of the event classifying network) distributions of true cosmic+MC neutrino images to true cosmic-only images for MC validation data.
 
@@ -174,9 +174,28 @@ To get what's in the tree type
 
 There will be a branch for the network score, 'nuprob', and a branch which carries an integer for the label. For cosmic-only, the label is 0; for cosmic+neutrino, the label is 1.
 
-### Task: 
+### Tutorial One Exercise: 
 
-Write a script, either in pyROOT or CINT, to plot the neutrino score ('nuprob' branch) for a label of 0 and a label of 1.  Normalize both histograms by area. Overlay into the same plot. Note, the script is configured to only use 100 events. Change it to include 10000.
+#### One-A: repeat simple score plot
+Write a script, either in pyROOT or CINT, to plot the neutrino score ('nuprob' branch) for a label of 0 and a label of 1.  Normalize both histograms by area. Overlay into the same plot. Note, the script is configured to only use 100 events. Change it to include 10000. Look at nuscore_plot.png for an example of what your plot should look like.
 
+#### One-B: analyze truth quantities versus neutrino-score
+The file we trained on was filtered to have clear CC-inclusive events, defined by (1) a clear muon and (2) at least one proton that had a certain energy.  How does this extend to a looser CC-inclusive sample?  Try running the code on: /mnt/disk1/production/v04/train_sample/val.root.  Use the particle ROI information to understand score versus 
 
+  1. Neutrino energy
+  2. Muon momentum
+  3. Proton momentum
+  4. Number of charged particles beyond the muon and proton (does a high final state vertex help or hurt the neutrino score?)
+  5. True vertex (is being close to the wall a problem? How close?)
+  6. 'winpe' branch which contains the number of photo-electrons in the beam window
+  7. Energy deposited by muon
+  8. Energy deposited by proton(s) 
+  9. Anything else you can think of?
 
+Note that one should use a cut for label==1.
+
+These are all interesting questions, we would like to know. Some hints on how to do this.  Use analyze_test_data.py to get the neutrino score. Note that the output ROOT tree has an entry number branch. This corresponds to the entry number of the original LArCV ROOT file.  Use a LArCV code to analyze the contents of the LArCV file. Output it to a ROOT Tree. Either bring in the neutrino score in the LArCV code, or merge the two trees using PANDAS.
+
+## Tutorial 2: Train the network oneself.
+
+Coming soon.
