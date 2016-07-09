@@ -27,7 +27,7 @@ What these tutorials do not include are comprehensive explanations or documentat
     - exercise: PMT rates over several runs
 
 * larlite
-    -  LiteScanner existing LArSoft data products into larlite products
+    -  [LiteScanner existing LArSoft data products into larlite products](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLitify-for-deep-learning)
     -  exercise: viewing TPC events using the larlite display
     -  Writing a larlite analyzer
     -  Writing a larlite producer
