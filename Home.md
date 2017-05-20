@@ -44,7 +44,7 @@ What these tutorials do not include are comprehensive explanations or documentat
     - writing a process
     - viewing the image
     - using the LArCV Caffe API
-    - (Converting LArSoft data into LArCV files)[https://github.com/twongjirad/UBTutorials/wiki/Running-Supera]
+    - [Converting LArSoft data into LArCV files](https://github.com/twongjirad/UBTutorials/wiki/Running-Supera)
     - Converting larlite data into LArCV files
    
     
