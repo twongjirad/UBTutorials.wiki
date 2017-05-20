@@ -1,6 +1,6 @@
 These instructions are used for converting larsoft data into larlite/larcv files.
 
-![Supera](UBTutorials/supera.JPG)
+![Supera](https://github.com/twongjirad/UBTutorials/blob/master/supera.JPG)
 
 # Build the environment
 
